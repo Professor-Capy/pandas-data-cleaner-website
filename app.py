@@ -2,9 +2,11 @@ from flask import Flask, render_template, redirect, request
 
 app = Flask(__name__)
 
-@app.route("/", methods=["GET","POST"])
+# GET only route
+@app.route("/")
 def index():
-    if request.method == "POST":
-        pass
-    else: # aka elif requests.method == "GET"
-        return render_template("index.html")
+    return render_template("index.html")
+
+@app.route("/clean", methods=["POST"])
+def clean():
+    pass
