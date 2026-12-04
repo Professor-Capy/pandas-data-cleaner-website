@@ -43,3 +43,4 @@ def clean():
         if not op in VALID_FTYPES:
             return apology(error_text="Please only check valid cleaning operations.") 
     
+    
