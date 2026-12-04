@@ -35,6 +35,9 @@ def clean():
     # check whether file was given
     if not file or file.filename == "":
         return apology(error_text="Please upload a file.")
+    # check whether file has extension
+    if not '.' in file.filename:
+        return apology(error_text="Please do not upload extensionless files.")
     # get ftype (file type)
     ftype = file.filename.rsplit('.', 1)[-1].lower()
     # check whether ftype is good
