@@ -27,6 +27,12 @@ def index():
 def clean():
     # returns a FileStorage object
     file = request.files.get("userFile")
+    # check whether file was given
     if not file or file.filename == "":
-        return apology(error_text="please upload a file")
-    return redirect("/")
+        return apology(error_text="Please upload a file.")
+    # get ftype
+    ftype = file.filename.rsplit('.', 1)[-1].lower()
+    # check whether ftype is good
+    if not ftype in VALID_FTYPES:
+        return apology(error_code="Please only upload files of type .csv or .xlsx.")
+    
