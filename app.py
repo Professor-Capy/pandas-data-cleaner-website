@@ -1,4 +1,5 @@
 from flask import Flask, render_template, redirect, request
+from helpers import apology
 
 app = Flask(__name__)
 
@@ -15,6 +16,7 @@ CLEANING_OPERATIONS = (
     ("standardize_dates", "Standardize date columns to YYYY-MM-DD"),
     ("normalize_case", "Standardize text columns to lowercase"),
 )
+VALID_FTYPES = ("csv", "xlsx")
 
 # GET only route
 @app.route("/")
@@ -23,4 +25,8 @@ def index():
 
 @app.route("/clean", methods=["POST"])
 def clean():
-    pass
+    # returns a FileStorage object
+    file = request.files.get("userFile")
+    if not file or file.filename == "":
+        return apology(error_text="please upload a file")
+    return redirect("/")
