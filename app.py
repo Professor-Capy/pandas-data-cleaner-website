@@ -7,4 +7,4 @@ def index():
     if requests.method == "POST":
         pass
     else: # aka elif requests.method == "GET"
-        render_template("index.html")
+        return render_template("index.html")
