@@ -26,17 +26,16 @@
             <div class="mb-3">
                 <label class="form-label fw-semibold">File type</label>
                     <!-- .csv -->
-                     <div class="mb-2">
-                        <input class="form-check-input" type="checkbox" name="ftype" value="csv" id="csv">
+                     <div class="mb-2 form-check">
+                        <input class="form-check-input" type="radio" name="ftype" value="csv" id="csv">
                         <label class="form-check-label" for="csv">CSV file</label>
                      </div>
                     <!-- .xlsx -->
                     <!-- hopefully no one uses this -->
-                    <div class="mb-2">
-                        <input class="form-check-input" type="checkbox" name="ftype" value="xlsx" id="xlsx">
+                    <div class="mb-2 form-check">
+                        <input class="form-check-input" type="radio" name="ftype" value="xlsx" id="xlsx">
                         <label class="form-check-label" for="xlsx">XLSX (Excel Sheet) file</label>
                     </div>
-                </label>
             </div>
             <button type="submit" class="btn btn-primary">Upload</button>
         </form>
