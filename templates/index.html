@@ -13,6 +13,7 @@
                 <input type="file" id="user-file" name="userFile" class="form-control" accept=".csv, .xlsx" required>
             </div>
             <!-- cleaning operation selection -->
+             <!-- non-missing value selection -->
             <div class="mb-3">
                 <label class="form-label fw-semibold">Cleaning Operations</label>
                 {% for op in ops %}
@@ -22,7 +23,17 @@
                     </div>
                 {% endfor %}
             </div>
+            <!-- missing value selection -->
             <!-- file type selection -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Missing-value operations (only one)</label>
+                {% for op in missing_ops %}
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="radio" name="operations" value="{{ op[0] }}" id="{{ op[0] }}">
+                        <label class="form-check-label" for="{{ op[0] }}">{{ op[1] }}</label>
+                    </div>
+                {% endfor %}
+            </div>
             <div class="mb-3">
                 <label class="form-label fw-semibold">Output file type</label>
                     <!-- .csv -->

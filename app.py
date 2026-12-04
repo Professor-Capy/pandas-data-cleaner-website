@@ -9,20 +9,23 @@ CLEANING_OPERATIONS = (
     ("trim_whitespace", "Trim leading and trailing whitespace"),
     ("normalize_headers", "Normalize column headers to snake_case"),
     ("drop_empty_rows", "Drop completely empty rows and columns"),
-    ("drop_na", "Drop rows with any missing values (NaN)"),
-    ("fill_na_zero", "Fill missing numeric values with 0"),
-    ("fill_na_unknown", "Fill missing text values with 'Unknown'"),
     ("clean_numeric", "Strip currency symbols ($) and commas from numbers"),
     ("standardize_dates", "Standardize date columns to YYYY-MM-DD"),
     ("normalize_case", "Standardize text columns to lowercase"),
 )
+MISSING_VALUE_OPTIONS = (
+    ("keep", "Keep missing values as-is"),
+    ("drop_na", "Drop rows with any missing values (NaN)"),
+    ("fill_na_defaults", "Fill missing values (0 for numbers, 'Unknown' for text)"),
+)
+VALID_MISSING_OPERATIONS = tuple(op[0] for op in MISSING_VALUE_OPTIONS)
 VALID_OPERATIONS = tuple(op[0] for op in CLEANING_OPERATIONS)
 VALID_FTYPES = ("csv", "xlsx")
 
 # GET only route
 @app.route("/")
 def index():
-    return render_template("index.html", ops=CLEANING_OPERATIONS)
+    return render_template("index.html", ops=CLEANING_OPERATIONS, missing_ops=MISSING_VALUE_OPTIONS)
 
 @app.route("/clean", methods=["POST"])
 def clean():
@@ -40,7 +43,7 @@ def clean():
     ops = request.form.getlist("operations")
     # chekc whether ops is good
     for op in ops:
-        if not op in VALID_FTYPES:
+        if not op in VALID_OPERATIONS and not op in VALID_MISSING_OPERATIONS:
             return apology(error_text="Please only check valid cleaning operations.") 
     
     
