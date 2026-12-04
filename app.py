@@ -16,6 +16,7 @@ CLEANING_OPERATIONS = (
     ("standardize_dates", "Standardize date columns to YYYY-MM-DD"),
     ("normalize_case", "Standardize text columns to lowercase"),
 )
+VALID_OPERATIONS = tuple(op[0] for op in CLEANING_OPERATIONS)
 VALID_FTYPES = ("csv", "xlsx")
 
 # GET only route
@@ -35,4 +36,10 @@ def clean():
     # check whether ftype is good
     if not ftype in VALID_FTYPES:
         return apology(error_code="Please only upload files of type .csv or .xlsx.")
+    # get ops
+    ops = request.form.getlist("operations")
+    # chekc whether ops is good
+    for op in ops:
+        if not op in VALID_FTYPES:
+            return apology(error_text="Please only check valid cleaning operations.") 
     
