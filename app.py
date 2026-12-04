@@ -1,8 +1,8 @@
 from flask import Flask, render_template, redirect, request
 
-app = Flask("__app__")
+app = Flask(__name__)
 
-app.route("/", methods=["GET","POST"])
+@app.route("/", methods=["GET","POST"])
 def index():
     if request.method == "POST":
         pass
