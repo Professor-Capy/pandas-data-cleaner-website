@@ -29,7 +29,7 @@
                 <label class="form-label fw-semibold">Missing-value operations (only one)</label>
                 {% for op in missing_ops %}
                     <div class="form-check form-switch mb-2">
-                        <input class="form-check-input" type="radio" name="operations" value="{{ op[0] }}" id="{{ op[0] }}">
+                        <input class="form-check-input" type="radio" name="operations" value="{{ op[0] }}" id="{{ op[0] }}" required {% if loop.first %}checked{% endif %}>
                         <label class="form-check-label" for="{{ op[0] }}">{{ op[1] }}</label>
                     </div>
                 {% endfor %}

@@ -29,6 +29,7 @@ def index():
 
 @app.route("/clean", methods=["POST"])
 def clean():
+    # VALIDATE DATA
     # returns a FileStorage object
     file = request.files.get("userFile")
     # check whether file was given
@@ -45,7 +46,10 @@ def clean():
     for op in ops:
         if not op in VALID_OPERATIONS and not op in VALID_MISSING_OPERATIONS:
             return apology(error_text="Please only check valid cleaning operations.")
-    # get otype (outpute type)
+    missing_op = tuple(op for op in ops if op in VALID_MISSING_OPERATIONS)
+    if len(missing_op):
+        return apology(error_text="Please select a missing value operation.")
+    # get otype (output type)
     otype = request.form.get("ftype") 
     # check whether otype is good
     if not otype in VALID_FTYPES:
