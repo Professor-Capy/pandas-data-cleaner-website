@@ -34,16 +34,21 @@ def clean():
     # check whether file was given
     if not file or file.filename == "":
         return apology(error_text="Please upload a file.")
-    # get ftype
+    # get ftype (file type)
     ftype = file.filename.rsplit('.', 1)[-1].lower()
     # check whether ftype is good
     if not ftype in VALID_FTYPES:
         return apology(error_code="Please only upload files of type .csv or .xlsx.")
     # get ops
     ops = request.form.getlist("operations")
-    # chekc whether ops is good
+    # check whether ops is good
     for op in ops:
         if not op in VALID_OPERATIONS and not op in VALID_MISSING_OPERATIONS:
-            return apology(error_text="Please only check valid cleaning operations.") 
+            return apology(error_text="Please only check valid cleaning operations.")
+    # get otype (outpute type)
+    otype = request.form.get("ftype") 
+    # check whether otype is good
+    if not otype in VALID_FTYPES:
+        return apology(error_text="Please only select valid output file types.") 
     
     
