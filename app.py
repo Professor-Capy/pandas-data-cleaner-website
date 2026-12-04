@@ -38,7 +38,7 @@ def clean():
     ftype = file.filename.rsplit('.', 1)[-1].lower()
     # check whether ftype is good
     if not ftype in VALID_FTYPES:
-        return apology(error_code="Please only upload files of type .csv or .xlsx.")
+        return apology(error_text="Please only upload files of type .csv or .xlsx.")
     # get ops
     ops = request.form.getlist("operations")
     # check whether ops is good
