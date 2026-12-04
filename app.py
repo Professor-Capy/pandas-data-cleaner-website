@@ -47,7 +47,7 @@ def clean():
         if not op in VALID_OPERATIONS and not op in VALID_MISSING_OPERATIONS:
             return apology(error_text="Please only check valid cleaning operations.")
     missing_op = tuple(op for op in ops if op in VALID_MISSING_OPERATIONS)
-    if len(missing_op):
+    if len(missing_op) != 1:
         return apology(error_text="Please select a missing value operation.")
     # get otype (output type)
     otype = request.form.get("ftype") 
