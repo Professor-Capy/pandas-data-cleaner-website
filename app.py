@@ -108,5 +108,11 @@ def clean():
 
     @app.route("/download/<file_id>")
     def download(file_id):
-        
+        safe_name = os.path.basename(file_id)
+        file_path = os.path.join("/tmp", safe_name)
+
+        # deal with cheeky users
+        if safe_name != file_id or not os.path.exists(file_id):
+            return apology(error_code=404, error_text="File not found. Please re-upload your spreadsheet.")
+        return send_file(file_path, as_attachment=True, download_name=f"cleaned_{safe_name}")
     
