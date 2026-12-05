@@ -105,4 +105,8 @@ def clean():
     return render_template("results.html", changelog=changelog, file_id=file_id, before_shape=before_shape,
     after_shape=after_shape, preview_cols=preview_cols, preview_rows=preview_rows)
     
+
+    @app.route("/download/<file_id>")
+    def download(file_id):
+        
     
