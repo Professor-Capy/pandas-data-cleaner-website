@@ -3,8 +3,8 @@ import pandas as pd
 from helpers import apology
 
 app = Flask(__name__)
-# set max file size to 5 mb
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 
+# set max file size to 10 MB
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024 
 
 # Defining constants
 CLEANING_OPERATIONS = (
@@ -28,7 +28,7 @@ VALID_FTYPES = ("csv", "xlsx")
 # too great file size error
 @app.errorhandler(413)
 def oversize_error(error):
-    return apology(error_code=413, error_text="Please upload files of no smaller than 5 MB.")
+    return apology(error_code=413, error_text="Please upload files of no larger than 10 MB.")
 
 # GET only route
 @app.route("/")
