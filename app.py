@@ -2,6 +2,8 @@ from flask import Flask, render_template, redirect, request
 from helpers import apology
 
 app = Flask(__name__)
+# set max file size to 5 mb
+app.configure["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 
 
 # Defining constants
 CLEANING_OPERATIONS = (
@@ -21,6 +23,11 @@ MISSING_VALUE_OPTIONS = (
 VALID_MISSING_OPERATIONS = tuple(op[0] for op in MISSING_VALUE_OPTIONS)
 VALID_OPERATIONS = tuple(op[0] for op in CLEANING_OPERATIONS)
 VALID_FTYPES = ("csv", "xlsx")
+
+# too great file size error
+@app.errorhandler(413)
+def oversize_error():
+    return apology(error_code=413, error_text="Please upload files of no smaller than 5 MB.")
 
 # GET only route
 @app.route("/")
