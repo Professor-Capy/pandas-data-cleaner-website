@@ -74,7 +74,10 @@ def normalize_case(df):
     return df, f"Normalized {changes} instances of case anomaly."
 
 def drop_na(df):
-    pass
+    pre_drop_rows = len(df)
+    df = df.dropna()
+    dropped_rows = pre_drop_rows - len(df)
+    return df, f"Dropped {dropped_rows} empty rows."
 
 def fill_na_defaults(df):
     pass
