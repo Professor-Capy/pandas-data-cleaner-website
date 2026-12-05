@@ -1,4 +1,6 @@
-from flask import Flask, render_template, redirect, request
+import os
+import uuid
+from flask import Flask, render_template, redirect, request, send_file
 import pandas as pd
 from helpers import apology
 from cleaners import clean_df
@@ -81,10 +83,26 @@ def clean():
     if df.empty:
         return apology(error_text="The uploaded spreadsheet is empty.")
 
+    # get data before cleaning df
+    before_shape = df.shape
     # pass work to cleaners.py
     cleaned_df, changelog = clean_df(df, ops)
+    # get data after cleaning df
+    after_shape = cleaned_df.shape
 
-    # TEMPORARY RETURN, DELETE WHEN DONE
-    return apology(error_code=100, error_text="more coming soon; js wait brah") 
+    preview_cols = list(cleaned_df.columns)
+    preview_rows = cleaned_df.head(20).fillna("").values.tolist()
+
+    # create file using uuid
+    file_id = f"{uuid.uuid4().hex}.{otype}"
+    file_path = os.path.join("/tmp", file_id)
+
+    if otype == "csv":
+        cleaned_df.to_csv(file_path, index=False)
+    else: # aka elif otype == "xlsx":
+        cleaned_df.to_excel(file_path, index=False)
+
+    return render_template("results.html", changelog=changelog, file_id=file_id, before_shape=before_shape,
+    after_shape=after_shape, preview_cols=preview_cols, preview_rows=preview_rows)
     
     
