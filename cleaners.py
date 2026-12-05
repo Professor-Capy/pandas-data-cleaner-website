@@ -12,7 +12,15 @@ PIPELINE_ORDER = (
     ("drop_duplicates", drop_duplicates),
 )
 
-def clean_df(df, ops):
-    pass
+# the main function
+def clean_df(df, ops) -> tuple:
+    changelog = []
+    for op_name, op_func in PIPELINE_ORDER:
+        if op_name in ops:
+            new_df, change = op_func(df)
+            changelog.append(change)
+    return (new_df, changelog)
+
+
 
 
