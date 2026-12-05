@@ -27,7 +27,7 @@ VALID_FTYPES = ("csv", "xlsx")
 
 # too great file size error
 @app.errorhandler(413)
-def oversize_error():
+def oversize_error(error):
     return apology(error_code=413, error_text="Please upload files of no smaller than 5 MB.")
 
 # GET only route
