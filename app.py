@@ -1,6 +1,7 @@
 from flask import Flask, render_template, redirect, request
 import pandas as pd
 from helpers import apology
+from cleaners import clean_df
 
 app = Flask(__name__)
 # set max file size to 10 MB
@@ -80,7 +81,10 @@ def clean():
     if df.empty:
         return apology(error_text="The uploaded spreadsheet is empty.")
 
+    # pass work to cleaners.py
+    cleaned_df, changelog = clean_df(df, ops)
+
     # TEMPORARY RETURN, DELETE WHEN DONE
-    return apology(error_code="100", error_text="more coming soon; js wait brah")
+    return apology(error_code=100, error_text="more coming soon; js wait brah") 
     
     
