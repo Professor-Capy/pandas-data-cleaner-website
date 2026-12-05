@@ -1,9 +1,10 @@
 from flask import Flask, render_template, redirect, request
+import pandas as pd
 from helpers import apology
 
 app = Flask(__name__)
 # set max file size to 5 mb
-app.configure["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024 
 
 # Defining constants
 CLEANING_OPERATIONS = (
@@ -63,6 +64,23 @@ def clean():
     otype = request.form.get("ftype") 
     # check whether otype is good
     if not otype in VALID_FTYPES:
-        return apology(error_text="Please only select valid output file types.") 
+        return apology(error_text="Please only select valid output file types.")
+
+    # ACTUAL CLEANING
+    # turn stuff into dataframe
+    try:
+        if ftype == "csv":
+            df = pd.read_csv(file)
+        else: # aka elif ftype == "xlsx":
+            df = pd.read_excel(file)
+    except Exception:
+        return apology(error_text="Could not read file. Please ensure it is a valid CSV or Excel spreadshet.")
+
+    # check whether df is empty
+    if df.empty:
+        return apology(error_text="The uploaded spreadsheet is empty.")
+
+    # TEMPORARY RETURN, DELETE WHEN DONE
+    return apology(error_code="100", error_text="more coming soon; js wait brah")
     
     
