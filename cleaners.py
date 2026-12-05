@@ -3,7 +3,7 @@ import pandas as pd
 # the main function
 def clean_df(df, ops):
     changelog = []
-    for op_name, op_func in PIPELINE_ORDER:
+    for op_name, op_func in PIPELINE_ORDER: # find PIPELINE_ORDER's definition at the bottom
         if op_name in ops:
             df, change = op_func(df)
             changelog.append(change)
@@ -20,7 +20,7 @@ def normalize_headers(df):
             changes += 1
         new_cols.append(clean_col)
     df.columns = new_cols
-    return df, f"Changed {changes} column headers to snake_case."
+    return df, f"Formatted {changes} column header(s) to snake_case."
 
 def trim_whitespace(df):
     text_cols = df.select_dtypes(include=["object", "string"]).columns
@@ -31,14 +31,14 @@ def trim_whitespace(df):
         df[col] = new_col
         if not new_col.equals(old_col):
             changes += 1
-    return df, f"Stripped {changes} columns of trailing whitespaces."
+    return df, f"Stripped {changes} column(s) of trailing whitespaces."
 
 def drop_empty_rows(df):
     pre_drop_rows, pre_drop_cols = df.shape
     df = df.dropna(how="all").dropna(axis=1, how="all")
     dropped_rows = pre_drop_rows - df.shape[0]
     dropped_cols = pre_drop_cols - df.shape[1]
-    return df, f"Dropped {dropped_rows} rows and {dropped_cols} columns that were completely empty."  
+    return df, f"Dropped {dropped_rows} rows and {dropped_cols} column(s) that were completely empty."  
 
 def clean_numeric(df):
     text_cols = df.select_dtypes(include=["object", "string"]).columns
@@ -49,7 +49,7 @@ def clean_numeric(df):
         if df[col].notna().sum() > 0 and df[col].notna().sum() == num_col.notna().sum():
             df[col] = num_col
             changes += 1
-    return df, f"Cleaned {changes} numeric instances."
+    return df, f"Cleaned {changes} numeric instance(s)."
 
 def standardize_dates(df):
     text_cols = df.select_dtypes(include=["object", "string"]).columns
@@ -60,7 +60,7 @@ def standardize_dates(df):
         if df[col].notna().sum() > 0 and df[col].notna().sum() == date_col.notna().sum():
             df[col] = date_col.dt.strftime("%Y-%m-%d")
             changes += 1
-    return df, f"Standardized {changes} instances of dates."
+    return df, f"Standardized {changes} instance(s) of dates."
 
 def normalize_case(df):
     text_cols = df.select_dtypes(include=["object", "string"]).columns
@@ -71,19 +71,30 @@ def normalize_case(df):
         df[col] = new_col
         if not new_col.equals(old_col):
             changes += 1
-    return df, f"Normalized {changes} instances of case anomaly."
+    return df, f"Normalized {changes} instance(s) of case anomaly."
 
 def drop_na(df):
     pre_drop_rows = len(df)
     df = df.dropna()
     dropped_rows = pre_drop_rows - len(df)
-    return df, f"Dropped {dropped_rows} empty rows."
+    return df, f"Dropped {dropped_rows} row(s) with empty columns."
 
 def fill_na_defaults(df):
-    pass
+    num_cols = df.select_dtypes(include="number").columns
+    changes = int(df.isna().sum().sum())
+    for col in df.columns:
+        if col in num_cols:
+            df[col] = df[col].fillna(0)
+        else:
+            df[col] = df[col].fillna("Unknown")
+    return df, f"Filled {changes} missing cell(s) with default values."
+            
 
 def drop_duplicates(df):
-    pass
+    pre_drop_rows = len(df)
+    df = df.drop_duplicates()
+    dropped_rows = pre_drop_rows - len(df)
+    return df, f"Dropped {dropped_rows} duplicate row(s)."
 
 
 PIPELINE_ORDER = (
