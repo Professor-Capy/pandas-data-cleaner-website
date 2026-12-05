@@ -63,7 +63,15 @@ def standardize_dates(df):
     return df, f"Standardized {changes} instances of dates."
 
 def normalize_case(df):
-    pass
+    text_cols = df.select_dtypes(include=["object", "string"]).columns
+    changes = 0
+    for col in text_cols:
+        old_col = df[col].copy()
+        new_col = df[col].str.lower()
+        df[col] = new_col
+        if not new_col.equals(old_col):
+            changes += 1
+    return df, f"Normalized {changes} instances of case anomaly."
 
 def drop_na(df):
     pass
