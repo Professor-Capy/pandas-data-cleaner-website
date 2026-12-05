@@ -2,14 +2,14 @@ import pandas as pd
 
 PIPELINE_ORDER = (
     ("normalize_headers", normalize_headers),
+    ("trim_whitespace", trim_whitespace),    
     ("drop_empty_rows", drop_empty_rows),
-    ("trim_whitespace", trim_whitespace),
     ("clean_numeric", clean_numeric),
     ("standardize_dates", standardize_dates),
     ("normalize_case", normalize_case),
     ("drop_na", drop_na),
     ("fill_na_defaults", fill_na_defaults),
-    ("drop_duplicates", drop_duplicates),
+    ("drop_duplicates", drop_duplicates)
 )
 
 # the main function
@@ -17,9 +17,9 @@ def clean_df(df, ops):
     changelog = []
     for op_name, op_func in PIPELINE_ORDER:
         if op_name in ops:
-            new_df, change = op_func(df)
+            df, change = op_func(df)
             changelog.append(change)
-    return new_df, changelog
+    return df, changelog
 
 # OPERATION FUNCTIONS
 
@@ -31,14 +31,26 @@ def normalize_headers(df):
         if clean_col != str(col):
             changes += 1
         new_cols.append(clean_col)
-    df.columns = new_cols
+    df.column = new_cols
     return df, f"Changed {changes} column headers to snake_case."
 
-def drop_empty_rows(df):
-    pass
-
 def trim_whitespace(df):
-    pass
+    text_cols = df.select_dtypes(include=["object", "string"]).columns
+    changes = 0
+    for col in text_cols:
+        old_col = df[col].copy()
+        new_col = df[col].str.strip().replace('', pd.NA)
+        df[col] = new_col
+        if not new_col.equals(old_col)
+            changes += 1
+    return df, f"Stripped {changes} columns of trailing whitespaces."
+
+def drop_empty_rows(df):
+    pre_drop_rows, pre_drop_cols = df.shape
+    df = df.dropna(how="all").dropna(axis=1, how="all")
+    dropped_rows = pre_drop_rows - df.shape[0]
+    dropped_cols = pre_drop_cols - df.shape[1]
+    return df, f"Dropped {dropped_rows} rows and {dropped_cols} columns that were completely empty."  
 
 def clean_numeric(df):
     pass
