@@ -58,7 +58,7 @@ def standardize_dates(df):
         old_col = df[col].copy()
         date_col = pd.to_datetime(df[col], errors="coerce", format="mixed")
         if df[col].notna().sum() > 0 and df[col].notna().sum() == date_col.notna().sum():
-            df[col] = date_col
+            df[col] = date_col.dt.strftime("%Y-%m-%d")
             changes += 1
     return df, f"Standardized {changes} instances of dates."
 
