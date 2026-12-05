@@ -14,12 +14,12 @@ def clean_df(df, ops):
 def normalize_headers(df):
     new_cols = []
     changes = 0
-    for col in df.column:
+    for col in df.columns:
         clean_col = str(col).strip().lower().replace(' ', '_')
         if clean_col != str(col):
             changes += 1
         new_cols.append(clean_col)
-    df.column = new_cols
+    df.columns = new_cols
     return df, f"Changed {changes} column headers to snake_case."
 
 def trim_whitespace(df):
@@ -29,7 +29,7 @@ def trim_whitespace(df):
         old_col = df[col].copy()
         new_col = df[col].str.strip().replace('', pd.NA)
         df[col] = new_col
-        if not new_col.equals(old_col)
+        if not new_col.equals(old_col):
             changes += 1
     return df, f"Stripped {changes} columns of trailing whitespaces."
 
@@ -41,7 +41,15 @@ def drop_empty_rows(df):
     return df, f"Dropped {dropped_rows} rows and {dropped_cols} columns that were completely empty."  
 
 def clean_numeric(df):
-    pass
+    text_cols = df.select_dtypes(include=["object", "string"]).columns
+    changes = 0
+    for col in text_cols:
+        stripped = df[col].str.replace("$", "", regex=False).str.replace(",", "", regex=False)
+        num_col = pd.to_numeric(stripped, errors="coerce")
+        if df[col].notna().sum() > 0 and df[col].notna().sum() == num_col.notna().sum():
+            df[col] = num_col
+            changes += 1
+    return df, f"Cleaned {changes} numeric instances."
 
 def standardize_dates(df):
     pass
