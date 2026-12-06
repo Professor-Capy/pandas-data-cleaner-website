@@ -26,8 +26,8 @@ def trim_whitespace(df):
     text_cols = df.select_dtypes(include=["object", "string"]).columns
     changes = 0
     for col in text_cols:
-        old_col = df[col].copy()
-        new_col = df[col].str.strip().replace('', pd.NA)
+        old_col = df[col].astype("string")
+        new_col = old_col.str.strip().replace('', pd.NA)
         df[col] = new_col
         if not new_col.equals(old_col):
             changes += 1
