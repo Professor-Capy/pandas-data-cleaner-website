@@ -93,7 +93,7 @@ def clean():
     preview_cols = list(cleaned_df.columns)
     preview_rows = cleaned_df.head(20).fillna("").values.tolist()
 
-    # create file using uuid
+    # create unique file using uuid
     file_id = f"{uuid.uuid4().hex}.{otype}"
     file_path = os.path.join("/tmp", file_id)
 
