@@ -1,7 +1,5 @@
 # Pandas Data Cleaner Website
-#### Video Demo:  <https://youtu.be>
 #### Description:
-- In partial completion of the CS50x grading system.
 - A small web app that takes in up to 10 MB CSV or XLSX (single sheet) files and cleans it through the user's selected cleaning operations. It returns the cleaned file in the user's desired output file type while also displaying the changes made. 
 ## Project structure and file breakdown
 ### app.py
